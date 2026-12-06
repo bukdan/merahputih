@@ -1,0 +1,71 @@
+/**
+ * PEKERJA EVENT — Utilities khusus proyek.
+ * Hanya berisi pola berulang yang tidak tercakup Tailwind/Nuxt UI.
+ */
+
+/* Area konten yang bisa discroll dengan scrollbar rapi (tabel/list panjang) */
+.pe-scrollable {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand-400) transparent;
+}
+
+.pe-scrollable::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.pe-scrollable::-webkit-scrollbar-thumb {
+  background: var(--color-brand-400);
+  border-radius: 9999px;
+}
+
+.pe-scrollable::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Aksen brand: garis bawah kuning untuk item navigasi aktif */
+.pe-nav-active {
+  color: var(--color-neutral-900);
+  font-weight: 700;
+  box-shadow: inset 0 -0.5rem 0 -0.3rem var(--pe-brand-yellow);
+}
+
+/* Latar halaman dashboard mengikuti token background */
+.pe-page {
+  background: var(--pe-page-background);
+}
+
+/* Bagian hero/footer — putih sesuai prinsip light theme (hanya sidebar gelap) */
+.pe-hero {
+  background: #ffffff;
+}
+
+/* Aksen tipografi kuning brand pada teks highlight */
+.pe-text-brand {
+  color: var(--pe-brand-yellow);
+}
+
+::selection {
+  background: var(--color-brand-300);
+  color: var(--color-neutral-900);
+}
+
+/* Animasi entrance konten (persis referensi: animate-fade-in-up + delay) */
+@keyframes pe-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pe-fade-up {
+  animation: pe-fade-in-up 0.45s ease-out both;
+}
+
+.pe-fade-up-1 { animation-delay: 0.05s; }
+.pe-fade-up-2 { animation-delay: 0.15s; }
+.pe-fade-up-3 { animation-delay: 0.25s; }

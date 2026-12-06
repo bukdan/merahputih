@@ -1,0 +1,130 @@
+/**
+ * Design Tokens UMKM.ID (Layer 1 / Foundation)
+ *
+ * Satu-satunya sumber kebenaran warna, font, dan radius (pola pranuxt).
+ * Palet merah-putih sesuai keputusan arsitektur UMKM.id:
+ * - Primary = Red-600 #dc2626 (teks putih di atas solid, kontras AA);
+ * - Danger ≠ primary → rose-700 #be123c (bedakan dari brand);
+ * - Info = blue-600, Success = emerald-600;
+ * - Netral hangat stone; BENTUK KOMPONEN = "daun" (diagonal) — dipatenkan
+ *   dari pranuxt: kiri-atas & kanan-bawah membulat, kanan-atas & kiri-bawah
+ *   lurus, ditegakkan global via remap skala --radius-* di bawah.
+ */
+
+@theme static {
+  /* Typography utama — Plus Jakarta Sans (dari @fontsource-variable) */
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", sans-serif;
+
+  /* Brand scale — skala Red (primary = brand-600 #dc2626) */
+  --color-brand-50: #fef2f2;
+  --color-brand-100: #fee2e2;
+  --color-brand-200: #fecaca;
+  --color-brand-300: #fca5a5;
+  --color-brand-400: #f87171;
+  --color-brand-500: #ef4444;
+  --color-brand-600: #dc2626;
+  --color-brand-700: #b91c1c;
+  --color-brand-800: #991b1b;
+  --color-brand-900: #7f1d1d;
+  --color-brand-950: #450a0a;
+
+  /* Success — emerald */
+  --color-success-50: #ecfdf5;
+  --color-success-100: #d1fae5;
+  --color-success-200: #a7f3d0;
+  --color-success-300: #6ee7b7;
+  --color-success-400: #34d399;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+  --color-success-700: #047857;
+  --color-success-800: #065f46;
+  --color-success-900: #064e3b;
+  --color-success-950: #022c22;
+
+  /* Error — rose-700 sebagai danger (BEDA dari primary red, keputusan P2:
+     merah brand = CTA; merah danger = error state saja) */
+  --color-error-50: #fff1f2;
+  --color-error-100: #ffe4e6;
+  --color-error-200: #fecdd3;
+  --color-error-300: #fda4af;
+  --color-error-400: #fb7185;
+  --color-error-500: #f43f5e;
+  --color-error-600: #e11d48;
+  --color-error-700: #be123c;
+  --color-error-800: #9f1239;
+  --color-error-900: #881337;
+  --color-error-950: #4c0519;
+
+  /* Warning — amber; Info — blue */
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-200: #fde68a;
+  --color-warning-300: #fcd34d;
+  --color-warning-400: #fbbf24;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+  --color-warning-800: #92400e;
+  --color-warning-900: #78350f;
+  --color-warning-950: #451a03;
+
+  --color-info-50: #eff6ff;
+  --color-info-100: #dbeafe;
+  --color-info-200: #bfdbfe;
+  --color-info-300: #93c5fd;
+  --color-info-400: #60a5fa;
+  --color-info-500: #3b82f6;
+  --color-info-600: #2563eb;
+  --color-info-700: #1d4ed8;
+  --color-info-800: #1e40af;
+  --color-info-900: #1e3a8a;
+  --color-info-950: #172554;
+
+  /* Netral hangat — remap skala neutral Tailwind ke Stone (pola remap pranuxt) */
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f4;
+  --color-neutral-200: #e7e5e4;
+  --color-neutral-300: #d6d3d1;
+  --color-neutral-400: #a8a29e;
+  --color-neutral-500: #78716c;
+  --color-neutral-600: #57534e;
+  --color-neutral-700: #44403c;
+  --color-neutral-800: #292524;
+  --color-neutral-900: #1c1917;
+  --color-neutral-950: #0c0a09;
+
+  /* SKALA RADIUS DIAGONAL — "bentuk daun" (dipatenkan dari pranuxt, hanya
+     warna yang berganti merah). Urutan nilai border-radius: kiri-atas,
+     kanan-atas, kanan-bawah, kiri-bawah. Ukuran tiap step dipertahankan sama
+     dengan default Tailwind (hanya bentuk yang berubah, ukuran tidak), mis.
+     rounded-md tetap 6px namun diagonal. Semua utility rounded-* di kode
+     aplikasi DAN komponen internal Nuxt UI otomatis mengikuti bentuk ini —
+     rounded-full (avatar, dot) sengaja tidak diubah tetap bulat. */
+  --radius-xs: 0.125rem 0 0.125rem 0;
+  --radius-sm: 0.25rem 0 0.25rem 0;
+  --radius-md: 0.375rem 0 0.375rem 0;
+  --radius-lg: 0.5rem 0 0.5rem 0;
+  --radius-xl: 0.75rem 0 0.75rem 0;
+  --radius-2xl: 1rem 0 1rem 0;
+  --radius-3xl: 1.5rem 0 1.5rem 0;
+}
+
+:root {
+  /* Radius komponen Nuxt UI (var --ui-radius) ikut bentuk diagonal "daun",
+     persis nilai pranuxt */
+  --ui-radius: 1rem 0 1rem 0;
+  --ui-container: 90rem;
+
+  /* Identitas UMKM.ID */
+  /* Primary digeser ke brand-600: teks putih di atas merah #dc2626 lolos
+     kontras AA (brand-500 #ef4444 hanya ~3.9:1). */
+  --ui-primary: var(--color-brand-600);
+  --umkm-primary: #dc2626;
+  --umkm-primary-dark: #b91c1c;
+  --umkm-ink: #1c1917;
+  --umkm-surface: #fafaf9;
+
+  /* Teks utama near-black, sekunder tetap terbaca (kontras AA) */
+  --ui-text-muted: var(--color-neutral-800);
+  --ui-text-dimmed: var(--color-neutral-700);
+}
