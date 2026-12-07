@@ -1,7 +1,7 @@
 /**
  * Konstanta domain UMKM.ID — status cermin CHECK constraint database.
  * Konvensi UMKM.id: kode status lowercase snake_case (mengikuti DB),
- * berbeda dari UPPERCASE PEKERJA EVENT — ikuti DB masing-masing.
+ * berbeda dari UPPERCASE UMKM.ID — ikuti DB masing-masing.
  */
 
 export const ORDER_STATUS = [

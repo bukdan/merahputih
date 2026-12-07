@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * PEStatus — badge status pekerjaan standar PEKERJA EVENT
+ * PEStatus — badge status pekerjaan standar UMKM.ID
  * (Layer 3, sumber: UBadge, variant subtle).
  *
  * Label dan tone diambil dari shared/constants/status-meta.ts — komponen

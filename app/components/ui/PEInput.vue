@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * PEInput — input form standar PEKERJA EVENT (Layer 3, sumber: UInput).
+ * PEInput — input form standar UMKM.ID (Layer 3, sumber: UInput).
  * Label dan pesan error mengikuti standar PEForm (UFormField).
  */
 type Props = {

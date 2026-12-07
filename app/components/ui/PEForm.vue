@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * PEForm — kerangka form standar PEKERJA EVENT (Layer 3, sumber: UForm).
+ * PEForm — kerangka form standar UMKM.ID (Layer 3, sumber: UForm).
  *
  * ATURAN: semua form divalidasi lewat schema (zod) dari shared/schemas/,
  * bukan validasi manual di komponen (aturan coding no. 3).

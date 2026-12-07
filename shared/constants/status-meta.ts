@@ -1,6 +1,6 @@
 /**
  * Status meta UMKM.ID — label Indonesia + tone visual per entity.
- * API identik dengan pola PEKERJA EVENT (status-meta.ts): satu konstanta
+ * API identik dengan pola UMKM.ID (status-meta.ts): satu konstanta
  * pusat; komponen (PEStatus) dilarang memetakan status sendiri.
  */
 import type { PEStatusTone } from '#shared/types/ui'

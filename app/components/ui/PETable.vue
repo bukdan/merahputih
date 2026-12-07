@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="T extends object">
 /**
- * PETable — tabel data standar PEKERJA EVENT (Layer 3, sumber: UTable/TanStack).
+ * PETable — tabel data standar UMKM.ID (Layer 3, sumber: UTable/TanStack).
  *
  * Kolom memakai tipe TableColumn bawaan Nuxt UI (accessorKey, header, cell).
  * Slot sel dioper ke UTable: gunakan #<nama-kolom>-cell untuk konten kustom.

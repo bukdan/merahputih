@@ -64,7 +64,7 @@ async function onSubmit() {
     city_id: state.city_id,
     address_detail: state.address_detail,
     phone: state.phone,
-    theme_slug: state.theme_slug,
+    theme_slug: state.theme_slug as 'umkm-classic' | 'umkm-modern' | 'umkm-minimal' | 'umkm-bold',
   })
   loading.value = false
   if (!res.ok) {

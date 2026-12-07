@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * PEAvatar — foto/inisial pengguna standar PEKERJA EVENT
+ * PEAvatar — foto/inisial pengguna standar UMKM.ID
  * (Layer 3, sumber: UAvatar). Tanpa foto, UAvatar menampilkan inisial dari alt.
  */
 type Props = {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * PEModal — dialog konfirmasi standar PEKERJA EVENT (Layer 3, sumber: UModal).
+ * PEModal — dialog konfirmasi standar UMKM.ID (Layer 3, sumber: UModal).
  * Footer standar: aksi sekunder (ghost) + aksi utama (solid).
  */
 type Props = {

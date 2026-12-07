@@ -43,6 +43,10 @@ async function onActivate() {
   }
 }
 
+function onNewProduct() {
+  navigateTo('/seller/produk/baru')
+}
+
 const checklist = computed(() => {
   const s = snapshot.value
   if (!s?.store) return []
@@ -54,10 +58,10 @@ const checklist = computed(() => {
       action: 'onActivate' as const,
     },
     {
-      done: false,
+      done: (s.stats?.productCount ?? 0) > 0,
       title: 'Tambah produk pertama',
-      desc: 'Modul katalog menyusul di F4 — struktur tabel dan policy-nya sudah siap di database.',
-      action: null,
+      desc: 'Daftarkan produk di katalog agar pembeli bisa menemukan toko Anda.',
+      action: 'onNewProduct' as const,
     },
     {
       done: false,
@@ -194,11 +198,17 @@ const checklist = computed(() => {
                 :loading="activating"
                 @click="onActivate"
               />
+              <PEButton
+                v-else-if="!item.done && item.action === 'onNewProduct'"
+                label="Tambah"
+                size="xs"
+                @click="onNewProduct"
+              />
               <span
                 v-else-if="!item.done"
                 class="rounded-full bg-neutral-100 px-2 py-1 text-[10px] font-semibold text-neutral-400"
               >
-                F4+
+                Segera
               </span>
             </li>
           </ul>

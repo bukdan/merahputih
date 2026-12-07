@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * AppBreadcrumb — breadcrumb standar PEKERJA EVENT (sumber: UBreadcrumb).
+ * AppBreadcrumb — breadcrumb standar UMKM.ID (sumber: UBreadcrumb).
  */
 import type { BreadcrumbItem } from '@nuxt/ui'
 

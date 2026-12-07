@@ -112,6 +112,20 @@ export interface ProductRow {
   updated_at: string
 }
 
+export interface ProductVariantRow {
+  id: string
+  product_id: string
+  variant_name: string
+  sku: string | null
+  price: number
+  compare_at_price: number | null
+  stock_quantity: number
+  reserved_quantity: number
+  is_active: boolean
+  created_at: string
+  updated_at: string
+}
+
 export interface OrderRow {
   id: string
   order_number: string
@@ -164,7 +178,42 @@ export interface ThemeDto {
 export interface ReferenceDto {
   cities: CityDto[]
   themes: ThemeDto[]
+  categories: CategoryDto[]
   reservedSlugs: string[]
+}
+
+/** Kategori root untuk katalog produk (public.categories, baca publik). */
+export interface CategoryDto {
+  id: string
+  name: string
+  slug: string
+}
+
+/** Produk untuk daftar katalog seller — harga/stok dari varian pertama aktif. */
+export interface ProductDto {
+  id: string
+  name: string
+  slug: string
+  description: string | null
+  sku: string | null
+  condition: ProductRow['condition']
+  status: ProductRow['status']
+  moderationStatus: ProductRow['moderation_status']
+  categoryId: string | null
+  categoryName: string | null
+  price: number
+  compareAtPrice: number | null
+  stock: number
+  weightGram: number
+  publishedAt: string | null
+  updatedAt: string
+}
+
+/** Payload tambahan form edit — varian "Standar". */
+export interface ProductDetailDto extends ProductDto {
+  storeId: string
+  variantId: string | null
+  variantSku: string | null
 }
 
 export interface StoreDto {

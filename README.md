@@ -16,7 +16,7 @@ Marketplace untuk UMKM Indonesia dengan identitas visual **merah-putih** (primar
 | F1 — Autentikasi | Login, register, callback auth, middleware proteksi halaman | Selesai |
 | F2 — Marketplace | Landing publik | Selesai |
 | F3 — Dashboard penjual | Beranda penjual (snapshot server-side), onboarding toko + aktivasi | Selesai |
-| F4 — Produk | Katalog produk penjual | Berikutnya |
+| F4 — Produk | Katalog produk: seed kategori, CRUD + varian harga/stok, arsip | Selesai |
 
 ## Menjalankan
 

@@ -1,5 +1,5 @@
 /**
- * usePEToast — notifikasi standar PEKERJA EVENT (Layer 3, sumber: UToast/useToast).
+ * usePEToast — notifikasi standar UMKM.ID (Layer 3, sumber: UToast/useToast).
  *
  * Catatan arsitektur: pada Nuxt UI v4, toast dirender global oleh <UApp> dan
  * dipicu lewat useToast() — bukan komponen yang diletakkan di halaman.

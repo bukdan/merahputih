@@ -1,5 +1,5 @@
 /**
- * Tipe kontrak komponen UI PEKERJA EVENT (Layer 3).
+ * Tipe kontrak komponen UI UMKM.ID (Layer 3).
  * File ini adalah sumber kebenaran untuk tone PEStatus dan bentuk prop standar.
  */
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * PECard — kartu standar PEKERJA EVENT (Layer 3, sumber: UCard).
+ * PECard — kartu standar UMKM.ID (Layer 3, sumber: UCard).
  * Radius 10–12 px dan border standar ditegakkan lewat app.config.ts (card.slots).
  */
 type Props = {

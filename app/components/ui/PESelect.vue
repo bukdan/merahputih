@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * PESelect — dropdown pilihan standar PEKERJA EVENT (Layer 3, sumber: USelect).
+ * PESelect — dropdown pilihan standar UMKM.ID (Layer 3, sumber: USelect).
  */
 import type { PESelectItem } from '#shared/types/ui'
 

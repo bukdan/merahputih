@@ -1,5 +1,5 @@
 /**
- * Utilitas format tampilan PEKERJA EVENT.
+ * Utilitas format tampilan UMKM.ID.
  * Semua komponen memakai util ini agar format uang/tanggal konsisten.
  */
 

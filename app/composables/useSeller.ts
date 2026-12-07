@@ -3,7 +3,9 @@
  * Satu pintu: /api/reference (publik) dan /api/seller/** (selalu menyertakan
  * Bearer access token; otorisasi sebenarnya di server).
  */
-import type { ReferenceDto, SellerSnapshot, StoreDto } from '#shared/types/umkm'
+import type { ProductCreateInput } from '#shared/schemas/product.schema'
+import type { ProductUpdateInput } from '#shared/schemas/product.schema'
+import type { ProductDetailDto, ProductDto, ReferenceDto, SellerSnapshot, StoreDto } from '#shared/types/umkm'
 import type { StoreCreateInput } from '#shared/schemas/onboarding.schema'
 import { useAuth } from './useAuth'
 
@@ -73,5 +75,94 @@ export function useSeller() {
     }
   }
 
-  return { reference, fetchReference, createStore, activateStore, fetchSnapshot }
+  /* ===================== F4 — KATALOG PRODUK ===================== */
+
+  /** Daftar produk toko; ok=false + UNAUTHENTICATED → sesi habis. */
+  async function fetchProducts(params: { q?: string, status?: string } = {}): Promise<{ ok: boolean, products: ProductDto[], message?: string }> {
+    const token = await accessToken()
+    if (!token) return { ok: false, products: [], message: 'UNAUTHENTICATED' }
+    try {
+      const res = await $fetch<{ products: ProductDto[] }>('/api/seller/products', {
+        headers: authHeaders(token),
+        params: { q: params.q || undefined, status: params.status || undefined },
+      })
+      return { ok: true, products: res.products }
+    } catch (error: unknown) {
+      const err = error as { statusCode?: number, message?: string }
+      return { ok: false, products: [], message: err.message ?? 'Gagal memuat produk' }
+    }
+  }
+
+  /** Detail satu produk untuk form edit. */
+  async function fetchProduct(id: string): Promise<{ ok: boolean, product?: ProductDetailDto, message?: string }> {
+    const token = await accessToken()
+    if (!token) return { ok: false, message: 'UNAUTHENTICATED' }
+    try {
+      const res = await $fetch<{ product: ProductDetailDto }>(`/api/seller/products/${id}`, { headers: authHeaders(token) })
+      return { ok: true, product: res.product }
+    } catch (error: unknown) {
+      const err = error as { statusCode?: number, message?: string }
+      return { ok: false, message: err.message ?? 'Gagal memuat produk' }
+    }
+  }
+
+  /** Buat produk baru (produk + varian Standar di server). */
+  async function createProduct(input: ProductCreateInput): Promise<{ ok: boolean, id?: string, message?: string }> {
+    const token = await accessToken()
+    if (!token) return { ok: false, message: 'UNAUTHENTICATED' }
+    try {
+      const res = await $fetch<{ id: string }>('/api/seller/products', {
+        method: 'POST',
+        headers: authHeaders(token),
+        body: input,
+      })
+      return { ok: true, id: res.id }
+    } catch (error: unknown) {
+      const err = error as { statusCode?: number, message?: string }
+      return { ok: false, message: err.message ?? 'Gagal membuat produk' }
+    }
+  }
+
+  /** Perbarui produk + varian Standar. */
+  async function updateProduct(id: string, input: ProductUpdateInput): Promise<{ ok: boolean, message?: string }> {
+    const token = await accessToken()
+    if (!token) return { ok: false, message: 'UNAUTHENTICATED' }
+    try {
+      await $fetch(`/api/seller/products/${id}`, {
+        method: 'PUT',
+        headers: authHeaders(token),
+        body: input,
+      })
+      return { ok: true }
+    } catch (error: unknown) {
+      const err = error as { statusCode?: number, message?: string }
+      return { ok: false, message: err.message ?? 'Gagal memperbarui produk' }
+    }
+  }
+
+  /** Arsipkan produk (soft delete — status → archived). */
+  async function archiveProduct(id: string): Promise<{ ok: boolean, message?: string }> {
+    const token = await accessToken()
+    if (!token) return { ok: false, message: 'UNAUTHENTICATED' }
+    try {
+      await $fetch(`/api/seller/products/${id}`, { method: 'DELETE', headers: authHeaders(token) })
+      return { ok: true }
+    } catch (error: unknown) {
+      const err = error as { statusCode?: number, message?: string }
+      return { ok: false, message: err.message ?? 'Gagal mengarsipkan produk' }
+    }
+  }
+
+  return {
+    reference,
+    fetchReference,
+    createStore,
+    activateStore,
+    fetchSnapshot,
+    fetchProducts,
+    fetchProduct,
+    createProduct,
+    updateProduct,
+    archiveProduct,
+  }
 }
