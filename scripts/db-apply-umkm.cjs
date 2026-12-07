@@ -1,5 +1,5 @@
 /* db-apply-umkm.js — terapkan migrasi UMKM.id ke Supabase via pooler.
- * Pola pranuxt db-apply-schema.ts: idempotent, catat di _umkm_migrations, verifikasi. */
+ * Pola db-apply-schema: idempotent, catat di _umkm_migrations, verifikasi. */
 const fs = require("fs");
 const path = require("path");
 const { Client } = require("pg");

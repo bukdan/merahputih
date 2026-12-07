@@ -1,6 +1,6 @@
 /**
  * Klien Supabase sisi SERVER (Nitro) — satu-satunya tempat klien Supabase
- * boleh hidup (pola pranuxt, standar data bagian 4):
+ * boleh hidup (standar data bagian 4):
  *
  * - "API route adalah satu-satunya pintu data" — komponen UI TIDAK memanggil
  *   klien ini; semua akses lewat /api/**.

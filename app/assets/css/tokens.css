@@ -1,13 +1,13 @@
 /**
  * Design Tokens UMKM.ID (Layer 1 / Foundation)
  *
- * Satu-satunya sumber kebenaran warna, font, dan radius (pola pranuxt).
+ * Satu-satunya sumber kebenaran warna, font, dan radius (pola desain dasar).
  * Palet merah-putih sesuai keputusan arsitektur UMKM.id:
  * - Primary = Red-600 #dc2626 (teks putih di atas solid, kontras AA);
  * - Danger ≠ primary → rose-700 #be123c (bedakan dari brand);
  * - Info = blue-600, Success = emerald-600;
- * - Netral hangat stone; BENTUK KOMPONEN = "daun" (diagonal) — dipatenkan
- *   dari pranuxt: kiri-atas & kanan-bawah membulat, kanan-atas & kiri-bawah
+ * - Netral hangat stone; BENTUK KOMPONEN = "daun" (diagonal) — tetap
+ *   sebagai identitas: kiri-atas & kanan-bawah membulat, kanan-atas & kiri-bawah
  *   lurus, ditegakkan global via remap skala --radius-* di bawah.
  */
 
@@ -80,7 +80,7 @@
   --color-info-900: #1e3a8a;
   --color-info-950: #172554;
 
-  /* Netral hangat — remap skala neutral Tailwind ke Stone (pola remap pranuxt) */
+  /* Netral hangat — remap skala neutral Tailwind ke Stone (pola remap desain dasar) */
   --color-neutral-50: #fafafa;
   --color-neutral-100: #f5f5f4;
   --color-neutral-200: #e7e5e4;
@@ -93,7 +93,7 @@
   --color-neutral-900: #1c1917;
   --color-neutral-950: #0c0a09;
 
-  /* SKALA RADIUS DIAGONAL — "bentuk daun" (dipatenkan dari pranuxt, hanya
+  /* SKALA RADIUS DIAGONAL — "bentuk daun" (keputusan desain tetap, hanya
      warna yang berganti merah). Urutan nilai border-radius: kiri-atas,
      kanan-atas, kanan-bawah, kiri-bawah. Ukuran tiap step dipertahankan sama
      dengan default Tailwind (hanya bentuk yang berubah, ukuran tidak), mis.
@@ -111,7 +111,7 @@
 
 :root {
   /* Radius komponen Nuxt UI (var --ui-radius) ikut bentuk diagonal "daun",
-     persis nilai pranuxt */
+     nilai bentuk daun tetap */
   --ui-radius: 1rem 0 1rem 0;
   --ui-container: 90rem;
 

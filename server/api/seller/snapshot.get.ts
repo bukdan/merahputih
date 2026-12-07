@@ -1,6 +1,6 @@
 /**
  * GET /api/seller/snapshot — pintu data tunggal dashboard seller
- * (pola snapshot pranuxt: satu permintaan, builder server, DTO camelCase).
+ * (pola snapshot: satu permintaan, builder server, DTO camelCase).
  * Baca melalui service key (bypass RLS) NAMUN identitas selalu dari JWT —
  * seller hanya melihat tokonya sendiri; RLS tetap mengunci akses klien langsung.
  */

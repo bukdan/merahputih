@@ -1,5 +1,5 @@
 /**
- * Kontrak data domain UMKM.ID (pola pranuxt):
+ * Kontrak data domain UMKM.ID (pola desain dasar):
  * - *Row  : bentuk PERSIS baris Supabase (snake_case, uuid, ISO timestamp,
  *           uang integer rupiah, status lowercase) — seed/mock dapat
  *           ditempel ke database tanpa diubah.

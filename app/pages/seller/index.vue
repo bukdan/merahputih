@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Dashboard Seller — beranda penjual (pola snapshot pranuxt):
+ * Dashboard Seller — beranda penjual (pola snapshot):
  * profil + toko + wallet + statistik + pesanan terbaru dari SATU endpoint
  * GET /api/seller/snapshot. Belum punya toko → otomatis ke onboarding.
  */
